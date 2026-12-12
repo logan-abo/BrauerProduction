@@ -2,6 +2,7 @@
 /archive
 /dev
 /apienv
+/ref
 
 config.json
 gemini_api.py

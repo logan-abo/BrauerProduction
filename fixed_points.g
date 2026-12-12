@@ -2,23 +2,6 @@ LoadPackage("ctbllib");
 LoadPackage("spinsym");
 
 
-show_char_indices := false;
-
-
-# Prime characteristics r in {2, 3, 5, 7}
-for r in [2, 3, 5, 7] do
-    FindAllowedFixedPoints(BrauerTable(CharacterTable("2.Alt(13)"), r), show_char_indices);
-od;
-
-# Prime characteristics r in {11, 13} from precomputed tables
-Read("tables/2A13_mod11.g");
-FindAllowedFixedPoints(mod11, show_char_indices);
-
-Read("tables/2A13_mod13.g");
-FindAllowedFixedPoints(mod13, show_char_indices);
-
-
-
 FindAllowedFixedPoints := function(tbl, showIndices)
     local r, primes, char, q, classIndices, dimFixeds, vector, allowedFixedPoints, charIndices;
 
@@ -52,3 +35,22 @@ FindAllowedFixedPoints := function(tbl, showIndices)
 
     return Set(allowedFixedPoints);
 end;
+
+
+
+
+
+show_char_indices := false;
+
+
+# Prime characteristics r in {2, 3, 5, 7}
+for r in [2, 3, 5, 7, 11, 13] do
+    FindAllowedFixedPoints(BrauerTable(CharacterTable("Alt(14)"), r), show_char_indices);
+od;
+
+## Prime characteristics r in {11, 13} from precomputed tables
+#Read("tables/2A13_mod11.g");
+#FindAllowedFixedPoints(mod11, show_char_indices);
+#
+#Read("tables/2A13_mod13.g");
+#FindAllowedFixedPoints(mod13, show_char_indices);

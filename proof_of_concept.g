@@ -1,10 +1,15 @@
+#############################################################################
+# This compares the tables produced using this method (for a known 
+# group) with the existing tables.
+# Specifically it compares the 2.A13 mod 11 and mo13 tables as listed in the
+# ATLAS (accessed through GAP) to the corresponding tables produced with 
+# this repository. 
+#############################################################################
+
+
 LoadPackage("ctbllib");
 LoadPackage("spinsym");
 
-#############################################################################
-# Normalize a table object (CharacterTable, record with .Irr, or matrix)
-# into a list of irreducible character value lists.
-#############################################################################
 ExtractIrrMatrix := function(tblObj)
     if IsCharacterTable(tblObj) then
         return List(Irr(tblObj), ValuesOfClassFunction);
@@ -20,10 +25,6 @@ ExtractIrrMatrix := function(tblObj)
     Error("Unsupported table format for verification");
 end;
 
-#############################################################################
-# Compare the produced 2.A13 mod p Brauer table against the standard GAP
-# ATLAS library Brauer table (CharacterTable("2.A13") mod p).
-#############################################################################
 VerifyRedundantBrauerTable := function(prodTbl, p)
     local atlasOrd, atlasMod, prodMat, atlasMat,
           prodDegs, atlasDegs, transTbl, transMat, permProdMat;
@@ -116,9 +117,6 @@ VerifyRedundantBrauerTable := function(prodTbl, p)
     return true;
 end;
 
-#############################################################################
-# Load or compute the 2.A13 mod 11 and mod 13 tables, then run verification.
-#############################################################################
 if not IsExistingFile("tables/2A13_mod11.g")
    or not IsExistingFile("tables/2A13_mod13.g") then
     Read("redundant_computation.g");

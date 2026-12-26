@@ -1,7 +1,7 @@
 # Run from the repository root in GAP. Any ordinary or Brauer table works.
 #
-# Read("prime_order_table.g");
-# Read("tables/2A14_mod11.g");
+# Read("src/Utils/prime_order_table.g");
+# Read("tables/14/2A14/2A14_mod11.g");
 # ExportPrimeOrderTable("2A14_mod11_prime.txt", mod11, "gap");
 # ExportPrimeOrderTable("2A14_mod11_prime.csv", mod11, "csv");
 #

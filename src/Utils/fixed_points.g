@@ -43,14 +43,14 @@ end;
 show_char_indices := false;
 
 
-# Prime characteristics r in {2, 3, 5, 7}
+# Prime characteristics r in {2, 3, 5, 7, 11, 13}
 for r in [2, 3, 5, 7, 11, 13] do
-    FindAllowedFixedPoints(BrauerTable(CharacterTable("Alt(14)"), r), show_char_indices);
+    FindAllowedFixedPoints(BrauerTable(CharacterTable("A14"), r), show_char_indices);
 od;
 
 ## Prime characteristics r in {11, 13} from precomputed tables
-#Read("tables/2A13_mod11.g");
+#Read("tables/13/2A13/2A13_mod11.g");
 #FindAllowedFixedPoints(mod11, show_char_indices);
 #
-#Read("tables/2A13_mod13.g");
+#Read("tables/13/2A13/2A13_mod13.g");
 #FindAllowedFixedPoints(mod13, show_char_indices);

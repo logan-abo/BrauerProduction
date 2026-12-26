@@ -10,7 +10,7 @@ Read("src/Trees/MullerTreeTemplate.g");
 
 
 GenerateMullerTrees := function(n, p)
-    local tbl, data, trees, d, filename, out;
+    local tbl, data, trees, d, treeDir, filename, out;
 
     if p mod 2 = 0 or not IsPrimeInt(p) then
         Error("GenerateMullerTrees requires odd prime p");
@@ -20,8 +20,9 @@ GenerateMullerTrees := function(n, p)
         Error("MullerWeightOneData requires n >= p");
     fi;
 
+    treeDir := Concatenation("data/tree/", String(n), "/");
     filename := Concatenation(
-        "data/2A",
+        treeDir, "2A",
         String(n),
         "_mod",
         String(p),
@@ -70,6 +71,9 @@ GenerateMullerTrees := function(n, p)
         d -> MullerResolveTree(tbl, d)
     );
 
+    if not IsDirectoryPath(treeDir) then
+        CreateDir(treeDir);
+    fi;
     out := OutputTextFile(
         filename,
         false

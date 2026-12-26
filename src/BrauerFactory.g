@@ -300,10 +300,6 @@ SpinAltBrauerTable := function(n, p)
 
     variableName := Concatenation("mod", String(p));
     tableDir := Concatenation("tables/", String(n), "/2A", String(n), "/");
-    if not IsDirectoryPath(tableDir) then
-        # Older tables such as 2.A13 still use the flat layout.
-        tableDir := "tables/";
-    fi;
     tableFile := Concatenation(tableDir, "2A", String(n), "_", variableName, ".g");
 
     if IsExistingFile(tableFile) then
@@ -322,7 +318,7 @@ SpinAltBrauerTable := function(n, p)
     fi;
 
     treeFile := Concatenation(
-        "data/2A",
+        "data/tree/", String(n), "/2A",
         String(n),
         "_mod",
         String(p),
@@ -380,6 +376,12 @@ SpinAltBrauerTable := function(n, p)
         trees
     );
 
+    if not IsDirectoryPath(Concatenation("tables/", String(n))) then
+        CreateDir(Concatenation("tables/", String(n)));
+    fi;
+    if not IsDirectoryPath(tableDir) then
+        CreateDir(tableDir);
+    fi;
     StoreCharacterTable(tableFile, modtbl, variableName);
 
     return modtbl;

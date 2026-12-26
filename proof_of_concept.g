@@ -117,13 +117,12 @@ VerifyRedundantBrauerTable := function(prodTbl, p)
     return true;
 end;
 
-if not IsExistingFile("tables/2A13_mod11.g")
-   or not IsExistingFile("tables/2A13_mod13.g") then
-    Read("redundant_computation.g");
-else
-    Read("tables/2A13_mod11.g");
-    Read("tables/2A13_mod13.g");
-fi;
+Read("src/Utils/Arithmetic.g");
+Read("src/Trees/BrauerTrees.g");
+Read("src/Utils/Export.g");
+Read("src/BrauerFactory.g");
+mod11 := SpinAltBrauerTable(13, 11);;
+mod13 := SpinAltBrauerTable(13, 13);;
 
 verified11 := VerifyRedundantBrauerTable(mod11, 11);
 verified13 := VerifyRedundantBrauerTable(mod13, 13);

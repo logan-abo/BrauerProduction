@@ -1,0 +1,11 @@
+A13
+Prime orders with a fixed-point-free representation:    [13]  (characteristics 2, 3, 5, 7, 11)
+Prime orders without a fixed-point-free representation: [2, 3, 5, 7, 11]
+
+2A13
+Prime orders with a fixed-point-free representation:    [13]  (characteristics 2, 3, 5, 7, 11)
+Prime orders without a fixed-point-free representation: [2, 3, 5, 7, 11]
+
+S13
+Prime orders with a fixed-point-free representation:    [13]  (characteristics 2, 3, 5, 7, 11)
+Prime orders without a fixed-point-free representation: [2, 3, 5, 7, 11]

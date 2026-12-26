@@ -1,0 +1,11 @@
+A16
+Prime orders with a fixed-point-free representation:    []
+Prime orders without a fixed-point-free representation: [2, 3, 5, 7, 11, 13]
+
+2A16
+Prime orders with a fixed-point-free representation:    []
+Prime orders without a fixed-point-free representation: [2, 3, 5, 7, 11, 13]
+
+S16
+Prime orders with a fixed-point-free representation:    []
+Prime orders without a fixed-point-free representation: [2, 3, 5, 7, 11, 13]

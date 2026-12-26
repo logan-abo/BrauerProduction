@@ -1,3 +1,5 @@
+## Example for using BrauerFactory:
+
 Read("src/Utils/Arithmetic.g");
 Read("src/Trees/BrauerTrees.g");
 Read("src/Trees/MullerTreeFactory.g");

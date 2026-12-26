@@ -294,19 +294,17 @@ end;
 
 
 SpinAltBrauerTable := function(n, p)
-    local tableFile, treeFile, variableName, trees,
+    local tableDir, tableFile, treeFile, variableName, trees,
           ordtbl, quotienttbl, classParams, quotientParams,
           fusion, modtbl;
 
-    tableFile := Concatenation(
-        "tables/2A",
-        String(n),
-        "_mod",
-        String(p),
-        ".g"
-    );
-
     variableName := Concatenation("mod", String(p));
+    tableDir := Concatenation("tables/", String(n), "/2A", String(n), "/");
+    if not IsDirectoryPath(tableDir) then
+        # Older tables such as 2.A13 still use the flat layout.
+        tableDir := "tables/";
+    fi;
+    tableFile := Concatenation(tableDir, "2A", String(n), "_", variableName, ".g");
 
     if IsExistingFile(tableFile) then
         Read(tableFile);
